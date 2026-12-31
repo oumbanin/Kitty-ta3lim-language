@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kitty : apprendre les langues</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--c:#3346a8;--ink:#1d2433;--line:#d9dee8}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f4;color:var(--ink);font-family:'Baloo Bhaijaan 2',Tahoma,sans-serif;line-height:1.7}
+header{background:var(--c);color:#fff;padding:22px 16px 34px;border-radius:0 0 40% 40%/0 0 28px 28px;text-align:center;transition:background .3s}
+h1{margin:0;font-size:2.2rem}header p{margin:0}
+main{max-width:820px;margin:auto;padding:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+button{font:inherit;cursor:pointer;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:14px;padding:8px 16px}
+button.on{background:var(--c);border-color:var(--c);color:#fff}
+button:focus-visible{outline:3px solid #f2a900}
+#tabs{display:grid;grid-template-columns:repeat(3,1fr)}
+#tabs button{font-size:1.1rem;font-weight:800;padding:18px 6px;border-bottom-width:6px}
+h2{color:var(--c)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.card{border-bottom-width:5px;display:flex;flex-direction:column;align-items:center}
+.card b{font-size:1.35rem;color:var(--c);direction:ltr}.card span{direction:ltr}
+.box{background:#fff;border:2px solid var(--line);border-radius:20px;padding:18px;text-align:center}
+.q{font-size:1.8rem;font-weight:800;direction:ltr;margin:8px}
+.opts{display:grid;gap:8px;margin:12px 0}
+.opts .good{background:#dcf5e4;border-color:#16804a}
+.opts .bad{background:#fde3e3;border-color:#c23030}
+.note{font-size:.85rem;color:#5b6475;text-align:center}
+body{background:#f5f7fb;font-family:Tahoma,'Baloo Bhaijaan 2',Arial,sans-serif}
+header{background:linear-gradient(120deg,#10264b,#2364ad);border-radius:0;padding:27px 15px}
+nav{position:sticky;top:0;z-index:10;background:#fff;box-shadow:0 2px 12px #10264b18;padding:4px}
+#tabs{display:flex;margin:6px 0}
+#tabs button{font-size:1rem;padding:8px 14px;border:0;border-radius:12px;background:#e8efff;color:#17396d}
+#tabs button.on{background:#2563eb;color:#fff}
+main{max-width:1000px}
+.box,.hero{border:1px solid #e2e8f0;border-radius:18px;box-shadow:0 4px 18px #10264b0c}
+.hero{background:#eef4ff;border-color:#dce8ff;padding:19px;margin:8px 0 14px}.hero h2{margin:0;color:#10264b}.hero p{margin:4px 0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.tile{text-align:start;border:1px solid #e2e8f0;border-radius:12px;padding:17px;min-height:96px}
+.tile:hover{border-color:#2563eb;background:#f8faff}
+.tile strong{display:block;font-size:1.2rem;color:#10264b}.tile span{color:#64748b;font-size:.9rem}
+header{position:relative;padding-top:64px}
+#ui{position:absolute;top:10px;inset-inline-start:10px;margin:0;gap:6px}
+#ui button{font-size:.85rem;padding:5px 11px;border-radius:10px}
+#ui button.on{background:#f2a900;border-color:#f2a900;color:#10264b}
+body.dark{--ink:#e8ecf5;--line:#2c3a55;background:#0f1626;color-scheme:dark}
+.dark nav,.dark button,.dark .box{background:#182238;color:var(--ink)}
+.dark button.on{background:#2563eb;border-color:#2563eb;color:#fff}
+.dark #ui button.on{background:#f2a900;border-color:#f2a900;color:#10264b}
+.dark .hero{background:#1b2944;border-color:#2c3a55}
+.dark h2,.dark .hero h2,.dark .card b,.dark .tile strong{color:#9dbbff}
+.dark .tile span,.dark .note{color:#a9b4c9}
+.dark .tile:hover{background:#22304e}
+.dark .opts .good{background:#17452c}.dark .opts .bad{background:#52222a}
+#ui{position:fixed;top:0;inset-inline:0;z-index:20;justify-content:flex-start;background:#10264b;padding:6px 10px;height:48px;flex-wrap:nowrap;direction:ltr}
+nav{top:48px}
+.me{direction:ltr;font:700 .85rem Arial,sans-serif;color:#f2a900}
+.me.top{position:fixed;top:14px;right:12px;z-index:30}
+footer{direction:ltr;text-align:right;background:#10264b;padding:10px 12px;margin-top:20px}
+select{font:inherit;padding:8px;border-radius:12px}
+.rule{margin:10px 0}.rule summary{cursor:pointer;font-weight:800;font-size:1.15rem}.rule button{display:block;margin:6px auto}
+</style></head><body>
+<span class="me top">by Moufid Youssef</span>
+<header><div class="row" id="ui"></div><h1 id="title" dir="ltr">Kitty : apprendre les langues</h1><p id="sub">تعلّم اللغات: اضغط على أي حرف أو كلمة لتسمع نطقها</p></header>
+<nav><div class="row" id="tabs"></div></nav>
+<main>
+<div class="row" id="langs"></div>
+<div id="view"></div>
+<p class="note" id="foot">يعتمد النطق على الأصوات المثبتة في جهازك. 🔊</p>
+</main>
+<footer><span class="me">by Moufid Youssef</span></footer>
+<script>
+const L={fr:{n:'الفرنسية',code:'fr-FR',c:'#3346a8',i:0,
+abc:'A Avion,B Bateau,C Chat,D Dent,E École,F Fleur,G Gâteau,H Hôtel,I Image,J Jardin,K Kilo,L Lune,M Maison,N Nuage,O Orange,P Pain,Q Quatre,R Rose,S Soleil,T Table,U Usine,V Vélo,W Wagon,X Xylophone,Y Yaourt,Z Zèbre,É Été,È Père,Ê Fête,Ç Garçon'},
+es:{n:'الإسبانية',code:'es-ES',c:'#b23a2b',i:1,
+abc:'A Agua,B Barco,C Casa,D Dedo,E Elefante,F Flor,G Gato,H Hola,I Isla,J Jardín,K Kilo,L Luna,M Mano,N Nube,Ñ Niño,O Ojo,P Pan,Q Queso,R Rosa,S Sol,T Taza,U Uva,V Vaca,W Wifi,X Xilófono,Y Yogur,Z Zapato'},
+en:{n:'الإنجليزية',code:'en-US',c:'#0f6b5c',i:2,
+abc:'A Apple,B Book,C Cat,D Dog,E Egg,F Fish,G Goat,H House,I Ice,J Juice,K Key,L Lion,M Moon,N Nest,O Orange,P Pen,Q Queen,R Rain,S Sun,T Tree,U Umbrella,V Van,W Water,X Box,Y Yellow,Z Zebra'}};
+// الترتيب: فرنسي|إسباني|إنجليزي|عربي
+const W={
+'التحيات':'Bonjour|Hola|Hello|مرحبا;Bonsoir|Buenas tardes|Good evening|مساء الخير;Bonne nuit|Buenas noches|Good night|ليلة سعيدة;Au revoir|Adiós|Goodbye|مع السلامة;Merci|Gracias|Thank you|شكرا;S’il vous plaît|Por favor|Please|من فضلك;Pardon|Perdón|Sorry|عذرًا;Oui|Sí|Yes|نعم;Non|No|No|لا;Comment ça va ?|¿Cómo estás?|How are you?|كيف حالك؟',
+'الجسم':'la tête|la cabeza|head|الرأس;les cheveux|el pelo|hair|الشعر;l’œil|el ojo|eye|العين;le nez|la nariz|nose|الأنف;la bouche|la boca|mouth|الفم;l’oreille|la oreja|ear|الأذن;la dent|el diente|tooth|السن;la langue|la lengua|tongue|اللسان;le cou|el cuello|neck|الرقبة;l’épaule|el hombro|shoulder|الكتف;le bras|el brazo|arm|الذراع;la main|la mano|hand|اليد;le doigt|el dedo|finger|الإصبع;la jambe|la pierna|leg|الساق;le pied|el pie|foot|القدم;le genou|la rodilla|knee|الركبة;le cœur|el corazón|heart|القلب;le dos|la espalda|back|الظهر;le ventre|el vientre|belly|البطن;la peau|la piel|skin|الجلد',
+'البيت':'la maison|la casa|house|المنزل;la chambre|el dormitorio|bedroom|غرفة النوم;la cuisine|la cocina|kitchen|المطبخ;la salle de bain|el baño|bathroom|الحمام;le salon|el salón|living room|غرفة الجلوس;le jardin|el jardín|garden|الحديقة;la porte|la puerta|door|الباب;la fenêtre|la ventana|window|النافذة;le mur|la pared|wall|الحائط;le toit|el techo|roof|السقف;le lit|la cama|bed|السرير;le canapé|el sofá|sofa|الأريكة;l’armoire|el armario|wardrobe|الخزانة;la lampe|la lámpara|lamp|المصباح;le miroir|el espejo|mirror|المرآة;la clé|la llave|key|المفتاح;l’escalier|la escalera|stairs|الدرج;le tapis|la alfombra|carpet|السجادة;l’assiette|el plato|plate|الصحن;le verre|el vaso|glass|الكأس;la cuillère|la cuchara|spoon|الملعقة;la fourchette|el tenedor|fork|الشوكة;le couteau|el cuchillo|knife|السكين;le réfrigérateur|la nevera|fridge|الثلّاجة',
+'الملابس':'la chemise|la camisa|shirt|القميص;le pantalon|el pantalón|trousers|السروال;la robe|el vestido|dress|الفستان;la jupe|la falda|skirt|التنورة;la veste|la chaqueta|jacket|السترة;le manteau|el abrigo|coat|المعطف;les chaussures|los zapatos|shoes|الأحذية;les chaussettes|los calcetines|socks|الجوارب;le chapeau|el sombrero|hat|القبعة;les gants|los guantes|gloves|القفازات;la ceinture|el cinturón|belt|الحزام;l’écharpe|la bufanda|scarf|الوشاح;les lunettes|las gafas|glasses|النظارات;la montre|el reloj|watch|ساعة اليد;le sac|el bolso|bag|الحقيبة',
+'فواكه وخضر':'l’orange|la naranja|orange|البرتقالة;la fraise|la fresa|strawberry|الفراولة;le raisin|la uva|grape|العنب;la pastèque|la sandía|watermelon|البطيخ الأحمر;le melon|el melón|melon|الشمام;la pêche|el melocotón|peach|الخوخ;la poire|la pera|pear|الإجاص;le citron|el limón|lemon|الليمون;la cerise|la cereza|cherry|الكرز;l’ananas|la piña|pineapple|الأناناس;la tomate|el tomate|tomato|الطماطم;la pomme de terre|la patata|potato|البطاطس;la carotte|la zanahoria|carrot|الجزر;l’oignon|la cebolla|onion|البصل;l’ail|el ajo|garlic|الثوم;le concombre|el pepino|cucumber|الخيار;la laitue|la lechuga|lettuce|الخس;le poivron|el pimiento|pepper|الفلفل الرومي;le sel|la sal|salt|الملح;le sucre|el azúcar|sugar|السكر;le miel|la miel|honey|العسل;le beurre|la mantequilla|butter|الزبدة;l’huile|el aceite|oil|الزيت;le poulet|el pollo|chicken|الدجاج',
+'المدينة':'la ville|la ciudad|city|المدينة;le village|el pueblo|village|القرية;la rue|la calle|street|الشارع;la route|la carretera|road|الطريق;le marché|el mercado|market|السوق;le magasin|la tienda|shop|المتجر;la banque|el banco|bank|البنك;la poste|el correo|post office|مكتب البريد;l’hôpital|el hospital|hospital|المستشفى;la pharmacie|la farmacia|pharmacy|الصيدلية;la mosquée|la mezquita|mosque|المسجد;le musée|el museo|museum|المتحف;le parc|el parque|park|المنتزه;le restaurant|el restaurante|restaurant|المطعم;l’hôtel|el hotel|hotel|الفندق;la gare|la estación|station|المحطة;l’aéroport|el aeropuerto|airport|المطار;la bibliothèque|la biblioteca|library|المكتبة;le pont|el puente|bridge|الجسر;le stade|el estadio|stadium|الملعب',
+'السفر':'la voiture|el coche|car|السيارة;le bus|el autobús|bus|الحافلة;le train|el tren|train|القطار;l’avion|el avión|airplane|الطائرة;le bateau|el barco|boat|القارب;le vélo|la bicicleta|bicycle|الدراجة;la moto|la moto|motorbike|الدراجة النارية;le billet|el billete|ticket|التذكرة;le passeport|el pasaporte|passport|جواز السفر;la valise|la maleta|suitcase|حقيبة السفر;la carte|el mapa|map|الخريطة;le voyage|el viaje|trip|الرحلة;la plage|la playa|beach|الشاطئ;à gauche|a la izquierda|left|يسار;à droite|a la derecha|right|يمين;tout droit|todo recto|straight ahead|إلى الأمام',
+'الطبيعة والطقس':'le soleil|el sol|sun|الشمس;la lune|la luna|moon|القمر;l’étoile|la estrella|star|النجمة;le ciel|el cielo|sky|السماء;le nuage|la nube|cloud|السحابة;la pluie|la lluvia|rain|المطر;la neige|la nieve|snow|الثلج;le vent|el viento|wind|الرياح;la mer|el mar|sea|البحر;la rivière|el río|river|النهر;la montagne|la montaña|mountain|الجبل;la forêt|el bosque|forest|الغابة;le désert|el desierto|desert|الصحراء;l’arbre|el árbol|tree|الشجرة;la fleur|la flor|flower|الزهرة;la terre|la tierra|earth|الأرض;le feu|el fuego|fire|النار;chaud|caliente|hot|ساخن;froid|frío|cold|بارد',
+'الوقت':'lundi|lunes|Monday|الاثنين;mardi|martes|Tuesday|الثلاثاء;mercredi|miércoles|Wednesday|الأربعاء;jeudi|jueves|Thursday|الخميس;vendredi|viernes|Friday|الجمعة;samedi|sábado|Saturday|السبت;dimanche|domingo|Sunday|الأحد;janvier|enero|January|يناير;février|febrero|February|فبراير;mars|marzo|March|مارس;avril|abril|April|أبريل;mai|mayo|May|ماي;juin|junio|June|يونيو;juillet|julio|July|يوليوز;août|agosto|August|غشت;septembre|septiembre|September|شتنبر;octobre|octubre|October|أكتوبر;novembre|noviembre|November|نونبر;décembre|diciembre|December|دجنبر;aujourd’hui|hoy|today|اليوم;demain|mañana|tomorrow|غدا;hier|ayer|yesterday|أمس;le printemps|la primavera|spring|الربيع;l’été|el verano|summer|الصيف;l’automne|el otoño|autumn|الخريف;l’hiver|el invierno|winter|الشتاء',
+'المهن':'le médecin|el médico|doctor|الطبيب;l’infirmier|el enfermero|nurse|الممرض;l’ingénieur|el ingeniero|engineer|المهندس;le policier|el policía|police officer|الشرطي;le pompier|el bombero|firefighter|رجل الإطفاء;l’agriculteur|el agricultor|farmer|الفلاح;le cuisinier|el cocinero|cook|الطباخ;le boulanger|el panadero|baker|الخباز;le menuisier|el carpintero|carpenter|النجار;le chauffeur|el conductor|driver|السائق;le pilote|el piloto|pilot|الطيار;l’avocat|el abogado|lawyer|المحامي',
+'الأفعال':'manger|comer|to eat|أكل;boire|beber|to drink|شرب;dormir|dormir|to sleep|نام;lire|leer|to read|قرأ;écrire|escribir|to write|كتب;parler|hablar|to speak|تكلَّم;écouter|escuchar|to listen|استمع;regarder|mirar|to watch|شاهد;marcher|caminar|to walk|مشى;courir|correr|to run|جرى;jouer|jugar|to play|لعب;travailler|trabajar|to work|عمل;étudier|estudiar|to study|دَرَسَ;acheter|comprar|to buy|اشترى;vendre|vender|to sell|باع;ouvrir|abrir|to open|فتح;fermer|cerrar|to close|أغلق;venir|venir|to come|جاء;aller|ir|to go|ذهب;donner|dar|to give|أعطى;prendre|tomar|to take|أخذ;aimer|amar|to love|أحبَّ;chanter|cantar|to sing|غنَّى;nager|nadar|to swim|سَبَحَ',
+'الصفات':'grand|grande|big|كبير;petit|pequeño|small|صغير;long|largo|long|طويل;court|corto|short|قصير;nouveau|nuevo|new|جديد;vieux|viejo|old|قديم;beau|bonito|beautiful|جميل;bon|bueno|good|جيد;mauvais|malo|bad|سيئ;rapide|rápido|fast|سريع;lent|lento|slow|بطيء;facile|fácil|easy|سهل;difficile|difícil|difficult|صعب;heureux|feliz|happy|سعيد;triste|triste|sad|حزين;fort|fuerte|strong|قوي;propre|limpio|clean|نظيف;sale|sucio|dirty|متسخ;cher|caro|expensive|غالي;plein|lleno|full|ممتلئ;vide|vacío|empty|فارغ',
+'العائلة':'le père|el padre|father|الأب;la mère|la madre|mother|الأم;le frère|el hermano|brother|الأخ;la sœur|la hermana|sister|الأخت;le fils|el hijo|son|الابن;la fille|la hija|daughter|البنت;le grand-père|el abuelo|grandfather|الجد;la grand-mère|la abuela|grandmother|الجدة;l’ami|el amigo|friend|الصديق;le bébé|el bebé|baby|الرضيع',
+'الأرقام':'un|uno|one|واحد;deux|dos|two|اثنان;trois|tres|three|ثلاثة;quatre|cuatro|four|أربعة;cinq|cinco|five|خمسة;six|seis|six|ستة;sept|siete|seven|سبعة;huit|ocho|eight|ثمانية;neuf|nueve|nine|تسعة;dix|diez|ten|عشرة;vingt|veinte|twenty|عشرون;cent|cien|one hundred|مئة',
+'الألوان':'rouge|rojo|red|أحمر;bleu|azul|blue|أزرق;vert|verde|green|أخضر;jaune|amarillo|yellow|أصفر;noir|negro|black|أسود;blanc|blanco|white|أبيض;rose|rosa|pink|وردي;gris|gris|gray|رمادي',
+'الطعام':'le pain|el pan|bread|الخبز;l’eau|el agua|water|الماء;le lait|la leche|milk|الحليب;la pomme|la manzana|apple|التفاح;la banane|el plátano|banana|الموزة;la viande|la carne|meat|اللحم;le poisson|el pescado|fish|السمك;le riz|el arroz|rice|الأرز;l’œuf|el huevo|egg|البيضة;le fromage|el queso|cheese|الجبن;le café|el café|coffee|القهوة;le thé|el té|tea|الشاي',
+'المدرسة':'l’école|la escuela|school|المدرسة;le livre|el libro|book|الكتاب;le stylo|el bolígrafo|pen|القلم;le cahier|el cuaderno|notebook|الدفتر;le professeur|el profesor|teacher|الأستاذ;l’élève|el alumno|student|التلميذ;la table|la mesa|table|الطاولة;la chaise|la silla|chair|الكرسي',
+'الحيوانات':'le chat|el gato|cat|القط;le chien|el perro|dog|الكلب;le cheval|el caballo|horse|الحصان;la vache|la vaca|cow|البقرة;l’oiseau|el pájaro|bird|الطائر;le lion|el león|lion|الأسد;le lapin|el conejo|rabbit|الأرنب;le mouton|la oveja|sheep|الخروف',
+'المشاعر':'la joie|la alegría|joy|الفرح;la peur|el miedo|fear|الخوف;la colère|la ira|anger|الغضب;la tristesse|la tristeza|sadness|الحزن;la surprise|la sorpresa|surprise|المفاجأة;l’amour|el amor|love|الحب;l’espoir|la esperanza|hope|الأمل;la fierté|el orgullo|pride|الفخر;la honte|la vergüenza|shame|الخجل;le calme|la calma|calm|الهدوء;fatigué|cansado|tired|متعب;content|contento|glad|مسرور;inquiet|preocupado|worried|قلق;calme|tranquilo|quiet|ساكن;courageux|valiente|brave|شجاع',
+'التقنية':'l’ordinateur|el ordenador|computer|الحاسوب;le téléphone|el teléfono|phone|الهاتف;l’écran|la pantalla|screen|الشاشة;le clavier|el teclado|keyboard|لوحة المفاتيح;la souris|el ratón|mouse|فأرة الحاسوب;le réseau|la red|network|الشبكة;le fichier|el archivo|file|الملف;le mot de passe|la contraseña|password|كلمة السر;l’imprimante|la impresora|printer|الطابعة;l’appareil photo|la cámara|camera|آلة التصوير;la batterie|la batería|battery|البطارية;le chargeur|el cargador|charger|الشاحن;le message|el mensaje|message|الرسالة;le site web|el sitio web|website|الموقع الإلكتروني;la télévision|la televisión|television|التلفاز',
+'الرياضة':'le football|el fútbol|football|كرة القدم;le basket|el baloncesto|basketball|كرة السلة;la natation|la natación|swimming|السباحة;la course|la carrera|race|السباق;le ballon|el balón|ball|الكرة;l’équipe|el equipo|team|الفريق;le joueur|el jugador|player|اللاعب;l’arbitre|el árbitro|referee|الحكم;le but|el gol|goal|الهدف;le match|el partido|match|المباراة;la victoire|la victoria|victory|الفوز;la défaite|la derrota|defeat|الهزيمة;l’entraîneur|el entrenador|coach|المدرب;le tennis|el tenis|tennis|التنس;la médaille|la medalla|medal|الميدالية',
+'حيوانات أخرى':'l’éléphant|el elefante|elephant|الفيل;le tigre|el tigre|tiger|النمر;le singe|el mono|monkey|القرد;l’ours|el oso|bear|الدب;le loup|el lobo|wolf|الذئب;le renard|el zorro|fox|الثعلب;la girafe|la jirafa|giraffe|الزرافة;le chameau|el camello|camel|الجمل;l’âne|el burro|donkey|الحمار;le serpent|la serpiente|snake|الأفعى;la tortue|la tortuga|turtle|السلحفاة;la grenouille|la rana|frog|الضفدع;l’abeille|la abeja|bee|النحلة;la fourmi|la hormiga|ant|النملة;le papillon|la mariposa|butterfly|الفراشة',
+'أفعال أخرى':'penser|pensar|to think|فكَّر;savoir|saber|to know|عرف;voir|ver|to see|رأى;dire|decir|to say|قال;faire|hacer|to do|فعل;vouloir|querer|to want|أراد;pouvoir|poder|to be able|استطاع;chercher|buscar|to search|بحث;trouver|encontrar|to find|وجد;attendre|esperar|to wait|انتظر;aider|ayudar|to help|ساعد;apprendre|aprender|to learn|تعلَّم;comprendre|comprender|to understand|فهم;cuisiner|cocinar|to cook|طبخ;voyager|viajar|to travel|سافر;payer|pagar|to pay|دفع;commencer|empezar|to begin|بدأ;finir|terminar|to finish|أنهى;rire|reír|to laugh|ضحك;pleurer|llorar|to cry|بكى',
+'عبارات يومية':'Je m’appelle…|Me llamo…|My name is…|اسمي…;Où est… ?|¿Dónde está…?|Where is…?|أين…؟;C’est combien ?|¿Cuánto cuesta?|How much is it?|بكم هذا؟;Je ne comprends pas|No entiendo|I don’t understand|لا أفهم;Pouvez-vous répéter ?|¿Puede repetir?|Can you repeat?|هل يمكنك الإعادة؟;J’ai faim|Tengo hambre|I am hungry|أنا جائع;J’ai soif|Tengo sed|I am thirsty|أنا عطشان;Aidez-moi|Ayúdeme|Help me|ساعدني;Quelle heure est-il ?|¿Qué hora es?|What time is it?|كم الساعة؟;Enchanté|Encantado|Nice to meet you|تشرفنا;À demain|Hasta mañana|See you tomorrow|إلى الغد;Bon appétit|Buen provecho|Enjoy your meal|شهية طيبة;Félicitations|Felicidades|Congratulations|مبروك;Bon voyage|Buen viaje|Have a good trip|رحلة سعيدة;Pas de problème|No hay problema|No problem|لا مشكلة'};
+function num(n,l){
+ if(n==1000)return{fr:'mille',es:'mil',en:'one thousand'}[l];
+ if(n>=100){const h=n/100|0,r=n%100;
+  if(l=='en')return num(h,l)+' hundred'+(r?' and '+num(r,l):'');
+  if(l=='es')return n==100?'cien':['','ciento','doscientos','trescientos','cuatrocientos','quinientos','seiscientos','setecientos','ochocientos','novecientos'][h]+(r?' '+num(r,l):'');
+  return(h>1?num(h,l)+' ':'')+'cent'+(h>1&&!r?'s':'')+(r?' '+num(r,l):'')}
+ const t=n/10|0,u=n%10;
+ if(l=='en'){const a='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' ');return n<20?a[n]:'- - twenty thirty forty fifty sixty seventy eighty ninety'.split(' ')[t]+(u?'-'+a[u]:'')}
+ if(l=='es'){const a='cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciséis diecisiete dieciocho diecinueve veinte veintiuno veintidós veintitrés veinticuatro veinticinco veintiséis veintisiete veintiocho veintinueve'.split(' ');return n<30?a[n]:'- - - treinta cuarenta cincuenta sesenta setenta ochenta noventa'.split(' ')[t]+(u?' y '+a[u]:'')}
+ const a='zéro un deux trois quatre cinq six sept huit neuf dix onze douze treize quatorze quinze seize dix-sept dix-huit dix-neuf'.split(' ');
+ if(n<20)return a[n];
+ if(n<70)return['','','vingt','trente','quarante','cinquante','soixante'][t]+(u==1?' et un':u?'-'+a[u]:'');
+ if(n<80)return'soixante'+(n==71?' et onze':'-'+a[n-60]);
+ return n==80?'quatre-vingts':'quatre-vingt-'+a[n-80]}
+const NUM=Array.from({length:1000},(_,i)=>['fr','es','en'].map(l=>num(i+1,l)).concat(String(i+1)));
+const FR={"Kitty لتعلّم اللغات": "Kitty : apprendre les langues", "تعلّم اللغات: اضغط على أي حرف أو كلمة لتسمع نطقها": "Apprends les langues : touche une lettre ou un mot pour l’écouter", "يعتمد النطق على الأصوات المثبتة في جهازك. 🔊": "La prononciation dépend des voix installées sur ton appareil. 🔊", "الفرنسية": "Français", "الإسبانية": "Espagnol", "الإنجليزية": "Anglais", "متصفحك لا يدعم النطق": "Ton navigateur ne permet pas la lecture audio", "🏠 الرئيسية": "🏠 Accueil", "🔤 خانة الحروف": "🔤 Lettres", "📚 خانة الكلمات": "📚 Mots", "🔢 خانة الأرقام": "🔢 Nombres", "✏️ خانة التمارين": "✏️ Exercices", "الحروف ونطقها": "Les lettres et leur prononciation", "الأرقام من 1 إلى 1000": "Les nombres de 1 à 1000", "الكلمات ونطقها": "Les mots et leur prononciation", "مرحبًا بك في Kitty 📚": "Bienvenue sur Kitty 📚", "اختر اللغة، ثم افتح الخانة التي تريدها.": "Choisis une langue, puis ouvre une rubrique.", "🔤 الحروف": "🔤 Lettres", "نطق الحروف": "Prononciation des lettres", "📚 الكلمات": "📚 Mots", "كلمات مع نطقها ومعناها": "Les mots, leur son et leur sens", "🔢 الأرقام": "🔢 Nombres", "من 1 إلى 1000 مع النطق": "De 1 à 1000 avec le son", "✏️ التمارين": "✏️ Exercices", "خيارات وتصحيح وإعادة المحاولة": "Choix, correction et nouvel essai", "10000 تمرين": "10000 exercices", "📖 خانة القواعد": "📖 Grammaire", "📖 القواعد": "📖 Grammaire", "قواعد مبسطة مع أمثلة": "Règles simples avec exemples", "قواعد اللغة": "Règles de grammaire", "التمرين العشوائي": "Exercice aléatoire", "أسئلة متبقية بدون تكرار": "Questions restantes sans répétition", "▶️ ابدأ": "▶️ Commencer", "🔄 إعادة من جديد": "🔄 Recommencer", "إنهاء التمرين": "Terminer", "المشاعر": "Émotions", "التقنية": "Technologie", "الرياضة": "Sports", "حيوانات أخرى": "Autres animaux", "أفعال أخرى": "Autres verbes", "عبارات يومية": "Phrases du quotidien", "كل تمرين فيه 5 أسئلة. اختر رقما.": "Chaque exercice a 5 questions. Choisis un numéro.", "أرقام": "Nombres", "المعنى": "Sens", "ترجمة": "Traduction", "استماع 🔊": "Écoute 🔊", "السؤال": "Question", "من": "sur", "النقاط": "Points", "🔊 استمع": "🔊 Écouter", "السؤال التالي": "Question suivante", "عرض النتيجة": "Voir le résultat", "🏳️ استسلمت، أظهر التصحيح": "🏳️ J’abandonne, montre la correction", "الجواب الصحيح: ": "La bonne réponse : ", "✅ إجابة صحيحة": "✅ Bonne réponse", "❌ خطأ، حاول مرة أخرى": "❌ Faux, essaie encore", "نتيجتك": "Ton score", "للمراجعة: ": "À revoir : ", "أعد محاولة الأخطاء": "Refaire les erreurs", "أعد التمرين نفسه": "Refaire l’exercice", "تمرين جديد": "Autre exercice", "التحيات": "Salutations", "العائلة": "Famille", "الأرقام": "Nombres", "الألوان": "Couleurs", "الطعام": "Nourriture", "المدرسة": "École", "الحيوانات": "Animaux", "الجسم": "Corps", "البيت": "Maison", "الملابس": "Vêtements", "فواكه وخضر": "Fruits et légumes", "المدينة": "Ville", "السفر": "Voyage", "الطبيعة والطقس": "Nature et météo", "الوقت": "Temps", "المهن": "Métiers", "الأفعال": "Verbes", "الصفات": "Adjectifs"};
+let ui='ar',dark=false;try{dark=localStorage.getItem('dark')=='1'}catch(e){}
+const t=x=>ui=='fr'&&FR[x]||x;
+const mi=w=>ui=='fr'&&lang!='fr'&&!/^\d/.test(w[3])?0:3;
+const $=i=>document.getElementById(i),all=Object.values(W).flatMap(s=>s.split(';').map(r=>r.split('|')));
+const mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let lang='fr',tab='home',qs=[],n=0,score=0,wrong=[];
+function say(txt){if(!window.speechSynthesis)return alert(t('متصفحك لا يدعم النطق'));speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang=L[lang].code;u.rate=1;const vs=speechSynthesis.getVoices().filter(x=>x.lang.replace('_','-').startsWith(lang));const vo=vs.find(x=>x.lang.replace('_','-')==u.lang)||vs[0];if(vo)u.voice=vo;speechSynthesis.speak(u)}
+function btn(text,fn,cls){const b=document.createElement('button');b.textContent=text;b.className=cls||'';b.onclick=fn;return b}
+function card(a,b,c,speak){const x=btn('',()=>say(speak),'card');[['b',a],['span',b],['small',c]].forEach(([t,v])=>{if(v){const e=document.createElement(t);e.textContent=v;x.append(e)}});return x}
+function draw(){
+ const root=document.documentElement;root.lang=ui;root.dir=ui=='ar'?'rtl':'ltr';
+ $('title').textContent='Kitty : apprendre les langues';$('sub').textContent=t('تعلّم اللغات: اضغط على أي حرف أو كلمة لتسمع نطقها');$('foot').textContent=t('يعتمد النطق على الأصوات المثبتة في جهازك. 🔊');
+ $('ui').replaceChildren(...[['ar','العربية'],['fr','Français']].map(([k,name])=>btn(name,()=>{ui=k;qs=[];draw()},k==ui?'on':'')),btn(dark?'☀️':'🌙',()=>{dark=!dark;try{localStorage.setItem('dark',dark?'1':'0')}catch(e){}
+  document.body.classList.toggle('dark',dark);$('ui').lastChild.textContent=dark?'☀️':'🌙'}));
+ document.body.classList.toggle('dark',dark);
+ document.documentElement.style.setProperty('--c',L[lang].c);
+ $('langs').replaceChildren(...Object.keys(L).map(k=>btn(t(L[k].n),()=>{lang=k;qs=[];draw()},k==lang?'on':'')));
+ $('tabs').replaceChildren(...[['home','🏠 الرئيسية'],['letters','🔤 خانة الحروف'],['words','📚 خانة الكلمات'],['numbers','🔢 خانة الأرقام'],['quiz','✏️ خانة التمارين'],['grammar','📖 خانة القواعد']].map(([k,title])=>btn(t(title),()=>{tab=k;qs=[];draw()},k==tab?'on':'')));
+ const v=$('view'),p=L[lang],g=document.createElement('div');g.className='grid';v.replaceChildren();
+ const head=t=>{const h=document.createElement('h2');h.textContent=t;return h};
+ if(tab=='home')home();
+ else if(tab=='letters'){p.abc.split(',').forEach(x=>{const [l]=x.split(' ');g.append(card(l+' '+l.toLowerCase(),'','🔊',l.toLowerCase()))});v.append(head(t('الحروف ونطقها')),g)}
+ else if(tab=='numbers'){for(let i=numPage*100+1;i<=numPage*100+100;i++){const w=num(i,lang);g.append(card(String(i),w,'🔊',w))}v.append(head(t('الأرقام من 1 إلى 1000')),pager(numPage,10,p=>{numPage=p;draw()}),g)}
+ else if(tab=='words'){v.append(head(t('الكلمات ونطقها')));Object.keys(W).forEach(k=>{const box=g.cloneNode();
+  W[k].split(';').forEach(x=>{const w=x.split('|');box.append(card(w[p.i],w[mi(w)],'🔊',w[p.i]))});v.append(head(t(k)),box)})}
+ else if(tab=='grammar')grammar();
+ else menu();
+}
+function home(){const h=document.createElement('div');h.className='hero';h.innerHTML=`<h2>${t('مرحبًا بك في Kitty 📚')}</h2><p>${t('اختر اللغة، ثم افتح الخانة التي تريدها.')}</p>`;
+ const box=document.createElement('div');box.className='tiles';
+ [['letters','🔤 الحروف','نطق الحروف'],['words','📚 الكلمات','كلمات مع نطقها ومعناها'],['numbers','🔢 الأرقام','من 1 إلى 1000 مع النطق'],['quiz','✏️ التمارين','خيارات وتصحيح وإعادة المحاولة'],['grammar','📖 القواعد','قواعد مبسطة مع أمثلة']].forEach(([k,a,d])=>{const x=btn('',()=>{tab=k;draw();scrollTo(0,0)},'tile');x.innerHTML=`<strong>${t(a)}</strong><span>${t(d)}</span>`;box.append(x)});
+ $('view').replaceChildren(h,box)}
+let numPage=0,exPage=0;
+function pager(page,count,go){const r=document.createElement('div');r.className='row';
+ const prev=btn('◀',()=>go(page-1)),next=btn('▶',()=>go(page+1)),sel=document.createElement('select');
+ for(let i=0;i<count;i++)sel.add(new Option(`${i*100+1} - ${i*100+100}`,i));
+ sel.value=page;sel.onchange=()=>go(+sel.value);prev.disabled=page==0;next.disabled=page==count-1;r.dir='ltr';r.append(prev,sel,next);return r}
+const TYPES=['meaning','reverse','listen'];
+const POOL=[...new Map(all.map(w=>[w[0],w])).values()].flatMap(w=>TYPES.map(type=>({w,type,key:type+w[0]}))).concat(NUM.map((w,i)=>({w,type:TYPES[i%3],key:'n'+w[3]})));
+let used=new Set(),answeredCount=0;try{used=new Set(JSON.parse(localStorage.getItem('used')||'[]'))}catch(e){}
+const save=()=>{try{localStorage.setItem('used',JSON.stringify([...used]))}catch(e){}};
+function menu(){const h=document.createElement('div');h.className='box';
+ const left=POOL.filter(q=>!used.has(q.key)).length;
+ h.innerHTML=`<h2>${t('التمرين العشوائي')}</h2><p>${t('أسئلة متبقية بدون تكرار')}: ${left}</p>`;
+ h.append(btn(t('▶️ ابدأ'),()=>{if(!left){used.clear();save()}start(mix(POOL.filter(q=>!used.has(q.key))))},'on'),' ',btn(t('🔄 إعادة من جديد'),()=>{used.clear();save();menu()}));
+ $('view').replaceChildren(h)}
+const G={"fr": [["الضمائر", "Les pronoms", "الضمائر: أنا، أنت، هو، هي، نحن، أنتم، هم، هن.", "Ils désignent la personne qui fait l’action.", [["je, tu, il, elle", "أنا، أنتَ، هو، هي"], ["nous, vous, ils, elles", "نحن، أنتم، هم، هن"]]], ["أدوات التعريف والتنكير", "Les articles", "le للمذكر، la للمؤنث، les للجمع، وun / une / des للنكرة.", "Le, la, les sont définis ; un, une, des sont indéfinis.", [["le livre, la table, l’école", "الكتاب، الطاولة، المدرسة"], ["un chat, une porte, des fleurs", "قط، باب، أزهار"]]], ["الجمع", "Le pluriel", "نضيف s غالباً، وبعض الكلمات تأخذ x.", "On ajoute souvent s, parfois x.", [["un stylo → des stylos", "قلم ← أقلام"], ["un bateau → des bateaux", "قارب ← قوارب"]]], ["المضارع", "Le présent", "أفعال er: نحذف er ونضيف e, es, e, ons, ez, ent.", "Verbes en -er : e, es, e, ons, ez, ent.", [["je parle, tu parles, il parle", "أنا أتكلم، أنت تتكلم، هو يتكلم"], ["nous parlons, vous parlez, ils parlent", "نحن نتكلم، أنتم تتكلمون، هم يتكلمون"]]], ["النفي", "La négation", "نضع ne قبل الفعل وpas بعده.", "On encadre le verbe avec ne … pas.", [["Je ne sais pas.", "لا أعرف."], ["Il n’est pas là.", "إنه ليس هنا."]]], ["السؤال", "La question", "نبدأ بـ Est-ce que أو نرفع الصوت في آخر الجملة.", "Avec « est-ce que » ou l’intonation.", [["Est-ce que tu viens ?", "هل ستأتي؟"], ["Tu viens ?", "أتأتي؟"]]], ["الصفات", "Les adjectifs", "الصفة تتبع الاسم في الجنس والعدد.", "L’adjectif s’accorde en genre et en nombre.", [["un petit chat, une petite maison", "قط صغير، منزل صغير"], ["des petits chats", "قطط صغيرة"]]]], "es": [["الضمائر", "Les pronoms", "الضمائر، ويمكن غالباً حذفها من الجملة.", "Ils sont souvent omis.", [["yo, tú, él, ella", "أنا، أنتَ، هو، هي"], ["nosotros, vosotros, ellos, ellas", "نحن، أنتم، هم، هن"]]], ["أدوات التعريف والتنكير", "Les articles", "el وlos للمذكر، وla وlas للمؤنث.", "El/los au masculin, la/las au féminin.", [["el libro, los libros", "الكتاب، الكتب"], ["la casa, las casas; un, una", "المنزل، المنازل؛ أداتا النكرة للمذكر والمؤنث"]]], ["الجمع", "Le pluriel", "نضيف s بعد الحركة، وes بعد الحرف الساكن.", "s après une voyelle, es après une consonne.", [["gato → gatos", "قط ← قطط"], ["flor → flores", "زهرة ← أزهار"]]], ["المضارع", "Le présent", "أفعال ar: نضيف o, as, a, amos, áis, an.", "Verbes en -ar : o, as, a, amos, áis, an.", [["hablo, hablas, habla", "أتكلم، تتكلم، يتكلم"], ["hablamos, habláis, hablan", "نتكلم، تتكلمون، يتكلمون"]]], ["النفي", "La négation", "نضع no قبل الفعل.", "On place no avant le verbe.", [["No entiendo.", "لا أفهم."], ["No tengo frío.", "لا أشعر بالبرد."]]], ["السؤال", "La question", "نضع ¿ في البداية و? في النهاية.", "La question s’écrit entre ¿ et ?.", [["¿Hablas árabe?", "هل تتكلم العربية؟"], ["¿Dónde vives?", "أين تسكن؟"]]], ["الصفات", "Les adjectifs", "الصفة تأتي غالباً بعد الاسم وتتبعه.", "L’adjectif suit souvent le nom et s’accorde.", [["el niño alto", "الولد الطويل"], ["las niñas altas", "البنات الطويلات"]]]], "en": [["الضمائر", "Les pronoms", "الضمائر في الإنجليزية.", "Les pronoms sujets.", [["I, you, he, she, it", "أنا، أنتَ، هو، هي، هو/هي لغير العاقل"], ["we, you, they", "نحن، أنتم، هم"]]], ["أدوات التعريف والتنكير", "Les articles", "the للتعريف، وa قبل الساكن، وan قبل صوت الحركة.", "The défini ; a / an indéfinis.", [["the sun, a dog", "الشمس، كلب"], ["an apple, an hour", "تفاحة، ساعة"]]], ["الجمع", "Le pluriel", "نضيف s أو es، وبعض الكلمات شاذة.", "s ou es, avec des exceptions.", [["book → books, box → boxes", "كتاب ← كتب، صندوق ← صناديق"], ["child → children, man → men", "طفل ← أطفال، رجل ← رجال"]]], ["المضارع", "Le présent", "في المضارع البسيط نضيف s مع he / she / it.", "On ajoute s avec he, she, it.", [["I play, you play", "ألعب، تلعب"], ["he plays, she watches", "يلعب، تشاهد"]]], ["النفي", "La négation", "نستعمل don’t أو doesn’t قبل الفعل.", "Don’t / doesn’t avant le verbe.", [["I don’t know.", "لا أعرف."], ["He doesn’t like fish.", "هو لا يحب السمك."]]], ["السؤال", "La question", "نبدأ بـ Do أو Does.", "On commence par do ou does.", [["Do you speak French?", "هل تتكلم الفرنسية؟"], ["Does she work here?", "هل تعمل هنا؟"]]], ["الصفات", "Les adjectifs", "الصفة قبل الاسم ولا تتغير.", "L’adjectif précède le nom, invariable.", [["a big house", "منزل كبير"], ["two big houses", "منزلان كبيران"]]]]};
+function grammar(){const v=$('view'),h=document.createElement('h2');h.textContent=t('قواعد اللغة');v.replaceChildren(h);
+ G[lang].forEach(([ta,tf,a,f,ex])=>{const d=document.createElement('details'),m=document.createElement('summary'),x=document.createElement('p');d.className='box rule';m.textContent=ui=='fr'?tf:ta;x.textContent=ui=='fr'?f:a;d.append(m,x);
+  ex.forEach(([e,tr])=>{const b=btn('🔊 '+e,()=>say(e.replace(/→/g,',')));b.dir='ltr';d.append(b);if(ui=='ar'){const q=document.createElement('p');q.textContent=tr;d.append(q)}});v.append(d)})}
+function start(list){qs=list;n=score=answeredCount=0;wrong=[];ask()}
+function ask(){const i=L[lang].i,item=qs[n],{type,w}=item,ans=type=='reverse'?i:mi(w),b=document.createElement('div');b.className='box';
+ b.innerHTML=`<div>${t('السؤال')} ${n+1} ${t('من')} ${qs.length} | ${t('النقاط')} ${score}</div><div class="q"></div>`;
+ const q=b.querySelector('.q');
+ if(type=='listen')q.append(btn(t('🔊 استمع'),()=>say(w[i])));else q.textContent=w[type=='reverse'?mi(w):i];
+ const seen=new Set([w[ans]]),others=mix(/^\d/.test(w[3])?NUM:all).filter(x=>!seen.has(x[ans])&&seen.add(x[ans])).slice(0,3);
+ const o=document.createElement('div'),msg=document.createElement('p');o.className='opts';msg.setAttribute('aria-live','polite');
+ let missed=false;
+ const miss=()=>{if(!missed){missed=true;wrong.push(item)}};
+ const done=text=>{used.add(item.key);save();answeredCount++;[...o.children].forEach(e=>e.disabled=true);give.remove();msg.textContent=text;say(w[i]);
+  b.append(btn(t(n+1<qs.length?'السؤال التالي':'عرض النتيجة'),()=>{++n<qs.length?ask():end()},'on'))};
+ const give=btn(t('🏳️ استسلمت، أظهر التصحيح'),()=>{miss();[...o.children].forEach(e=>{if(e.textContent===w[ans])e.classList.add('good')});done(t('الجواب الصحيح: ')+w[ans])});
+ mix([w,...others]).forEach(x=>{const c=btn(x[ans],()=>{
+  if(x===w){if(!missed)score++;c.classList.add('good');done(t('✅ إجابة صحيحة'))}
+  else{miss();c.classList.add('bad');c.disabled=true;msg.textContent=t('❌ خطأ، حاول مرة أخرى')}});c.dir='auto';o.append(c)});
+ b.append(o,msg,give,' ',btn(t('إنهاء التمرين'),()=>end()));$('view').replaceChildren(b);if(type=='listen')say(w[i])}
+function end(){const b=document.createElement('div'),miss=wrong,answered=answeredCount;b.className='box';
+ b.innerHTML=`<h2>${t('نتيجتك')}: ${score} / ${answered}</h2>`;
+ if(miss.length){const u=document.createElement('p');u.textContent=t('للمراجعة: ')+miss.map(({w})=>w[L[lang].i]+' = '+w[mi(w)]).join(ui=='fr'?', ':'، ');b.append(u,btn(t('أعد محاولة الأخطاء'),()=>start(mix(miss)),'on'),' ')}
+ b.append(btn(t('تمرين جديد'),menu));$('view').replaceChildren(b)}
+draw();
+</script></body></html>
